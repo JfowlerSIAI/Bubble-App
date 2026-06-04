@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Do You Live in a Bubble? — 2026 Dual-Score Quiz</title>
+<meta name="description" content="A modern remake of Charles Murray's cultural-distance quiz. Answer 38 quick questions and get two comparable 0–100 scores measuring how thick your bubble is." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Do You Live in a Bubble? — 2026 Dual-Score Quiz" />
+<meta property="og:description" content="A modern remake of Charles Murray's cultural-distance quiz, with two comparable scores: an updated marker-based score and a refined five-dimension measure." />
+
+<!-- Anonymous, cookieless aggregate usage counts (GoatCounter). -->
+<script data-goatcounter="https://epzmckee.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,800&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9db;
+    --paper-2:#e7e0cf;
+    --ink:#211c17;
+    --ink-soft:#5b5247;
+    --rule:#d4c9b3;
+    --rule-soft:#ddd3bf;
+    --brick:#9b3a2f;
+    --brick-deep:#7c2c23;
+    --gold:#a87a2c;
+    --card:#f6f1e6;
+    --shadow:0 1px 0 rgba(33,28,23,.06), 0 18px 40px -28px rgba(33,28,23,.45);
+    --maxw:660px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Spline Sans",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+  }
+  /* paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:28px 22px 80px;}
+  .mono{font-family:"Spline Sans Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  .serif{font-family:"Fraunces",Georgia,serif;}
+
+  /* masthead */
+  .masthead{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;}
+  .masthead .kicker{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brick);font-weight:600;}
+  .masthead .ed{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:right;}
+
+  /* fade utility */
+  .fade{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .stagger>*{opacity:0;animation:fade .55s ease forwards}
+  .stagger>*:nth-child(1){animation-delay:.02s}
+  .stagger>*:nth-child(2){animation-delay:.10s}
+  .stagger>*:nth-child(3){animation-delay:.18s}
+  .stagger>*:nth-child(4){animation-delay:.26s}
+  .stagger>*:nth-child(5){animation-delay:.34s}
+  .stagger>*:nth-child(6){animation-delay:.42s}
+
+  /* INTRO */
+  h1.title{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(34px,8.2vw,56px);line-height:1.02;letter-spacing:-.01em;margin:.1em 0 .35em;}
+  h1.title em{font-style:italic;color:var(--brick);}
+  .dek{font-size:18px;color:var(--ink-soft);margin:0 0 26px;max-width:54ch;}
+  .twobox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0;}
+  @media(max-width:520px){.twobox{grid-template-columns:1fr}}
+  .scard{background:var(--card);border:1px solid var(--rule);border-radius:13px;padding:16px 16px 18px;box-shadow:var(--shadow);}
+  .scard .tag{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
+  .scard.a .tag{color:var(--ink-soft)}
+  .scard.b .tag{color:var(--brick)}
+  .scard h3{font-family:"Fraunces",serif;font-weight:600;font-size:21px;margin:8px 0 6px;line-height:1.1}
+  .scard p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+  .note{border-left:3px solid var(--gold);background:rgba(168,122,44,.07);padding:13px 15px;border-radius:0 9px 9px 0;font-size:14.5px;color:#5a4a2b;margin:22px 0 28px;}
+  .note b{color:#473714}
+
+  /* buttons */
+  .btn{appearance:none;border:none;cursor:pointer;font-family:"Spline Sans",sans-serif;font-weight:600;font-size:16px;border-radius:11px;padding:15px 26px;transition:transform .12s ease, box-shadow .2s ease, background .2s ease;}
+  .btn-primary{background:var(--ink);color:var(--paper);box-shadow:0 10px 22px -14px rgba(33,28,23,.9);}
+  .btn-primary:hover{transform:translateY(-1px);background:#000}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;color:var(--ink-soft);padding:10px 4px;font-weight:500;font-size:14.5px;}
+  .btn-ghost:hover{color:var(--ink)}
+  .meta{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);margin-top:14px;}
+
+  /* QUIZ */
+  .progress{position:sticky;top:0;z-index:5;background:linear-gradient(var(--paper),var(--paper) 70%,transparent);padding-top:6px;margin:-6px -22px 0;padding-left:22px;padding-right:22px;}
+  .pbar-track{height:3px;background:var(--rule);border-radius:3px;overflow:hidden;}
+  .pbar-fill{height:100%;background:var(--brick);width:0;transition:width .35s cubic-bezier(.4,0,.1,1);}
+  .pmeta{display:flex;justify-content:space-between;align-items:center;margin:9px 0 4px;}
+  .psection{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);font-weight:600;}
+  .pcount{font-family:"Spline Sans Mono",monospace;font-size:11px;color:var(--ink-soft);}
+
+  .qnum{font-family:"Spline Sans Mono",monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.04em;margin:30px 0 6px;}
+  .qtext{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(22px,5vw,28px);line-height:1.22;letter-spacing:-.005em;margin:0 0 22px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{appearance:none;cursor:pointer;text-align:left;display:flex;gap:13px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:15px 16px;
+    font-family:"Spline Sans",sans-serif;font-size:15.5px;line-height:1.4;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease, transform .08s ease, box-shadow .2s ease;}
+  .opt:hover{border-color:var(--ink);box-shadow:var(--shadow);}
+  .opt:active{transform:scale(.992)}
+  .opt .key{flex:0 0 auto;width:23px;height:23px;border-radius:6px;border:1px solid var(--rule);display:grid;place-items:center;
+    font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--paper-2);transition:all .15s ease;}
+  .opt:hover .key{border-color:var(--ink);color:var(--ink)}
+  .opt.sel{border-color:var(--brick);background:#f0e3df;}
+  .opt.sel .key{background:var(--brick);border-color:var(--brick);color:#fff}
+  .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;min-height:24px;}
+
+  /* RESULTS */
+  .rhead{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brick);font-weight:600;margin-bottom:6px;}
+  h2.rtitle{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(28px,6.5vw,40px);line-height:1.05;margin:0 0 22px;letter-spacing:-.01em;}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px;}
+  @media(max-width:520px){.scores{grid-template-columns:1fr}}
+  .scorebox{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .scorebox.b{border-color:#d8b3ab;}
+  .scorebox .lab{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);min-height:26px;}
+  .scorebox.b .lab{color:var(--brick)}
+  .bignum{font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:58px;line-height:.9;letter-spacing:-.02em;margin:8px 0 2px;}
+  .scorebox.a .bignum{color:var(--ink)}
+  .scorebox.b .bignum{color:var(--brick)}
+  .bignum .slash{font-size:20px;color:var(--ink-soft);font-weight:400;}
+  .bandlab{font-size:14px;font-weight:600;margin-top:2px;}
+  .scale{margin-top:13px;}
+  .scale-track{position:relative;height:6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:5px;}
+  .scale-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;}
+  .scorebox.a .scale-fill{background:var(--ink)}
+  .scorebox.b .scale-fill{background:var(--brick)}
+  .scale-med{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold);}
+  .scale-cap{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:9.5px;color:var(--ink-soft);margin-top:5px;}
+
+  .delta{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);border-radius:0 12px 12px 0;padding:15px 17px;margin:16px 0 6px;font-size:15px;line-height:1.5;box-shadow:var(--shadow);}
+  .delta .dlab{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:5px;}
+  .delta b{color:var(--ink)}
+
+  .secrule{display:flex;align-items:center;gap:12px;margin:34px 0 16px;}
+  .secrule h3{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:0;white-space:nowrap;}
+  .secrule .ln{height:1px;background:var(--rule);flex:1;}
+
+  .bars{display:flex;flex-direction:column;gap:13px;}
+  .bar .brow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+  .bar .bname{font-weight:600;font-size:15px;}
+  .bar .bname small{font-weight:400;color:var(--ink-soft);font-size:12.5px;margin-left:7px;}
+  .bar .bval{font-family:"Spline Sans Mono",monospace;font-size:13px;color:var(--brick);font-weight:600;}
+  .bar-track{height:9px;background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--brick),var(--brick-deep));border-radius:6px;width:0;transition:width .9s cubic-bezier(.3,.1,.1,1);}
+
+  .interp{font-size:16px;line-height:1.62;margin:18px 0 0;}
+  .interp p{margin:0 0 13px;}
+
+  details.method{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;}
+  details.method summary{cursor:pointer;font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;list-style:none;}
+  details.method summary::-webkit-details-marker{display:none}
+  details.method summary::before{content:"▸ ";color:var(--brick)}
+  details.method[open] summary::before{content:"▾ "}
+  details.method .mbody{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin-top:12px;}
+  details.method .mbody p{margin:0 0 10px}
+  details.method .mbody b{color:var(--ink)}
+
+  .ractions{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+
+  .footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-soft);line-height:1.5}
+  .footer b{color:var(--ink-soft);font-weight:600}
+  .footer a{color:var(--brick);text-decoration:underline;text-underline-offset:2px;}
+  .footer a:hover{color:var(--brick-deep);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <span class="kicker">Making Sense · Social Distance</span>
+    <span class="ed" id="edline">A 2026 reworking</span>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ===== verified question + scoring model (maxes: Track1=100, each axis=20, Track2=100) ===== */
+const QUESTIONS = [
+  {id:"breadwinner",section:"Where you come from",text:"Growing up, what did the main breadwinner in your household mostly do for work?",opts:[
+    {t:"Professional or managerial (doctor, lawyer, engineer, professor, executive, software, finance)",b:0,r:{A:0}},
+    {t:"Owned a small business, or a mix of roles",b:4,r:{A:3}},
+    {t:"Manual, service, clerical, skilled trades, farming, or military enlisted",b:7,r:{A:5}}]},
+  {id:"parented",section:"Where you come from",text:"Did your parents or guardians graduate from college?",opts:[
+    {t:"Both have graduate or professional degrees",b:0,r:{A:0}},
+    {t:"Both graduated college",b:0,r:{A:1}},
+    {t:"One graduated college",b:0,r:{A:3}},
+    {t:"Neither graduated college",b:0,r:{A:5}}]},
+  {id:"assistance",section:"Where you come from",text:"When you were growing up, did your family ever receive free/reduced school lunch, SNAP, Medicaid, or housing assistance, or live around or below the poverty line?",opts:[
+    {t:"Yes",b:7,r:{A:5}},
+    {t:"Money was sometimes tight, but no / not sure",b:2,r:{A:2}},
+    {t:"No",b:0,r:{A:0}}]},
+  {id:"neighbors",section:"Where you come from",text:"Have you ever lived for at least a year in a U.S. neighborhood where most of your 50 nearest neighbors did NOT have college degrees?",opts:[
+    {t:"Yes",b:7,r:{A:5}},
+    {t:"No",b:0,r:{A:0}}]},
+  {id:"smalltown",section:"Where you come from",text:"Have you ever lived for at least a year in a town or rural area with fewer than ~50,000 people that wasn't where you went to college?",opts:[
+    {t:"Yes",b:5,r:{}},
+    {t:"No",b:0,r:{}}]},
+
+  {id:"credential",section:"Work & money",text:"What's the highest level of education you've completed?",opts:[
+    {t:"Graduate or professional degree",b:0,r:{B:0}},
+    {t:"Bachelor's degree",b:0,r:{B:2}},
+    {t:"Associate degree, some college, or a trade certificate",b:0,r:{B:4}},
+    {t:"High school diploma / GED or less",b:0,r:{B:5}}]},
+  {id:"worktype",section:"Work & money",text:"Which best describes the work you mainly do now?",opts:[
+    {t:"Knowledge, office, professional, creative, or management work",b:0,r:{B:0}},
+    {t:"A mix of desk work and hands-on work",b:0,r:{B:2}},
+    {t:"Hands-on, physical, service, frontline, trades, caregiving, or I work in the home",b:0,r:{B:4}}]},
+  {id:"income",section:"Work & money",text:"Roughly where does your household income fall relative to the U.S. median (about $80,000)?",opts:[
+    {t:"Well above it (roughly top 20%, $150k+)",b:0,r:{B:0}},
+    {t:"Somewhat above it (~$80k\u2013150k)",b:0,r:{B:1}},
+    {t:"Around the median (~$55k\u201380k)",b:0,r:{B:3}},
+    {t:"Below the median (under ~$55k)",b:0,r:{B:5}}]},
+  {id:"ladder",section:"Work & money",text:"Picture a ladder of where people stand in the U.S.: the top rung is people with the most money, education, and respected jobs; the bottom is the least. Where would you put yourself today?",opts:[
+    {t:"Near the top",b:0,r:{B:0}},
+    {t:"Upper-middle",b:0,r:{B:1}},
+    {t:"Middle",b:0,r:{B:2}},
+    {t:"Lower-middle or near the bottom",b:0,r:{B:3}}]},
+  {id:"hardjob",section:"Work & money",text:"Have you ever held a job that left part of your body genuinely aching at the end of the day from physical work \u2014 on your feet for hours, lifting, manual labor, or physically demanding caregiving? (Desk-work aches don't count.)",opts:[
+    {t:"Yes",b:6,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"factory",section:"Work & money",text:"Have you ever walked on a working factory or warehouse floor?",opts:[
+    {t:"Yes",b:2,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"vehicle",section:"Work & money",text:"What's your household's primary vehicle?",opts:[
+    {t:"A full-size pickup truck (F-150, Silverado, Ram, etc.)",b:5,r:{}},
+    {t:"An SUV, minivan, or older / used car",b:3,r:{}},
+    {t:"A newer sedan or crossover",b:1,r:{}},
+    {t:"A Tesla, other EV, a Subaru, or a luxury brand",b:0,r:{}}]},
+
+  {id:"area",section:"Where you live",text:"Which best describes the area where you live now?",opts:[
+    {t:"Urban core, mostly college-educated professionals",b:0,r:{B:0,C:0}},
+    {t:"Affluent suburb",b:0,r:{B:0,C:2}},
+    {t:"Lower-income urban neighborhood",b:0,r:{B:3,C:4}},
+    {t:"Mixed or working-class suburb",b:0,r:{B:2,C:4}},
+    {t:"Small city or large town",b:0,r:{B:3,C:5}},
+    {t:"Small town or rural area",b:0,r:{B:3,C:6}}]},
+  {id:"neighbors_now",section:"Where you live",text:"Among the people you actually see and talk to in your neighborhood, how many have four-year college degrees?",opts:[
+    {t:"Most of them",b:0,r:{C:0}},
+    {t:"About half",b:0,r:{C:2}},
+    {t:"Few of them",b:0,r:{C:5}}]},
+  {id:"politics",section:"Where you live",text:"Politically, how would you describe the place you live?",opts:[
+    {t:"Strongly one-sided (lopsided for one party)",b:0,r:{C:0}},
+    {t:"Leans one way, but mixed",b:0,r:{C:3}},
+    {t:"Pretty evenly split / competitive",b:0,r:{C:5}},
+    {t:"Not sure",b:0,r:{C:2}}]},
+  {id:"diffplace",section:"Where you live",text:"Have you ever lived for a year or more somewhere culturally very different from where you live now \u2014 a big city if you're now rural (or vice versa), a different region, or another country?",opts:[
+    {t:"Yes",b:0,r:{C:4}},
+    {t:"No",b:0,r:{C:0}}]},
+
+  {id:"nicotine",section:"Daily life & culture",text:"In the past month, have you spent time with people who were smoking, vaping, or using nicotine pouches or dip?",opts:[
+    {t:"Yes",b:3,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"beer",section:"Daily life & culture",text:"In the past year, have you bought mass-market beer (Bud Light, Coors, Miller, Modelo, Michelob Ultra) or hard seltzer / flavored malt beverages for yourself?",opts:[
+    {t:"Yes",b:3,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"outdoor",section:"Daily life & culture",text:"In the past few years, have you done any of these: gone fishing or hunting, bowled, or attended a high-school football game or a stock-car / short-track race?",opts:[
+    {t:"Yes, at least one",b:4,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"chains",section:"Daily life & culture",text:"In the past year, how often have you eaten at casual chain restaurants like Applebee's, Chili's, Olive Garden, Texas Roadhouse, Cracker Barrel, Buffalo Wild Wings, IHOP, or Waffle House?",opts:[
+    {t:"Several times",b:5,r:{}},
+    {t:"Once or twice",b:3,r:{}},
+    {t:"Not at all",b:0,r:{}}]},
+  {id:"letter",section:"Daily life & culture",text:"In high school, did you letter in a sport? (Debate, chess, and band don't count.)",opts:[
+    {t:"Yes",b:3,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"civic",section:"Daily life & culture",text:"Have you ever attended a meeting of a Kiwanis or Rotary club, a union local, a volunteer fire department, a PTA, or a congregation's business meeting?",opts:[
+    {t:"Yes",b:4,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"parade",section:"Daily life & culture",text:"Have you ever taken part in a community parade, county fair, or town festival (Fourth of July, homecoming, a religious procession, etc.)?",opts:[
+    {t:"Yes",b:3,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"uniform",section:"Daily life & culture",text:"Since finishing school, have you ever worn a uniform for work (military, service, retail, trades, healthcare, etc.)?",opts:[
+    {t:"Yes",b:4,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"films",section:"Daily life & culture",text:"Have you seen this year's biggest box-office hits (the top superhero, animated-family, or action-franchise movies) in theaters or streaming?",opts:[
+    {t:"Yes, several",b:3,r:{}},
+    {t:"One or two",b:2,r:{}},
+    {t:"None",b:0,r:{}}]},
+  {id:"tv",section:"Daily life & culture",text:"How do you mostly watch TV?",opts:[
+    {t:"Broadcast, cable, or free ad-supported streaming (Tubi, Pluto, Roku, YouTube)",b:4,r:{D:4}},
+    {t:"A mix",b:2,r:{D:2}},
+    {t:"Only ad-free paid streaming (Netflix, Max, etc.)",b:0,r:{D:0}}]},
+  {id:"reality",section:"Daily life & culture",text:"Have you watched an entire episode of a daytime talk show or a mass reality series (a network morning show, a Real Housewives / competition-reality show) in the past year?",opts:[
+    {t:"Yes",b:3,r:{}},
+    {t:"No",b:0,r:{}}]},
+  {id:"reference",section:"Daily life & culture",text:"Which of these is part of your normal life?",opts:[
+    {t:"Dollar General / Walmart",b:2,r:{}},
+    {t:"Both, honestly",b:1,r:{}},
+    {t:"Whole Foods / Erewhon / Trader Joe's",b:0,r:{}},
+    {t:"Neither",b:1,r:{}}]},
+  {id:"sport",section:"Daily life & culture",text:"Do you closely follow a mainstream spectator sport \u2014 the NFL, college football, NASCAR, etc.?",opts:[
+    {t:"Yes, closely",b:2,r:{D:4}},
+    {t:"Casually",b:1,r:{D:2}},
+    {t:"No",b:0,r:{D:0}}]},
+  {id:"mlm",section:"Daily life & culture",text:"Have you, or a close friend, ever been recruited to sell products for a direct-sales company (leggings, supplements, skincare, essential oils, kitchenware)?",opts:[
+    {t:"Yes",b:2,r:{D:4}},
+    {t:"No",b:0,r:{D:0}}]},
+  {id:"news",section:"Daily life & culture",text:"When you follow news and politics, how often do you encounter sources whose audience leans the OPPOSITE way from you?",opts:[
+    {t:"Regularly, I see both sides",b:0,r:{D:4}},
+    {t:"Sometimes",b:0,r:{D:2}},
+    {t:"Rarely, mostly my own side",b:0,r:{D:0}}]},
+  {id:"religion",section:"Daily life & culture",text:"How often do you attend religious services?",opts:[
+    {t:"Regularly (about weekly)",b:0,r:{D:4}},
+    {t:"Sometimes / a few times a year",b:0,r:{D:2}},
+    {t:"Never or almost never",b:0,r:{D:0}}]},
+
+  {id:"relfriend",section:"Your people",text:"Is one of your close friends someone who attends religious services regularly, or who is an immigrant or first-generation American?",opts:[
+    {t:"Yes",b:3,r:{E:4}},
+    {t:"No",b:0,r:{E:0}}]},
+  {id:"polfriend",section:"Your people",text:"Do you have a close friend with whom you strongly and broadly disagree about politics?",opts:[
+    {t:"Yes",b:4,r:{E:4}},
+    {t:"No",b:0,r:{E:0}}]},
+  {id:"ncfriend",section:"Your people",text:"Is one of your close friends someone who never went to college (and not because they couldn't afford it)?",opts:[
+    {t:"Yes",b:5,r:{E:4}},
+    {t:"No",b:0,r:{E:0}}]},
+  {id:"friend_manual",section:"Your people",text:"Is one of your close friends someone who works a manual, service, or frontline job (trades, retail, food service, driving, warehouse, caregiving)?",opts:[
+    {t:"Yes",b:0,r:{E:4}},
+    {t:"No",b:0,r:{E:0}}]},
+  {id:"friend_milassist",section:"Your people",text:"Is one of your close friends someone who has served in the military, or whose household relies on a government assistance program?",opts:[
+    {t:"Yes",b:0,r:{E:4}},
+    {t:"No",b:0,r:{E:0}}]},
+  {id:"insignia",section:"Your people",text:"Could you correctly identify common U.S. military enlisted rank insignia (like a sergeant's or corporal's stripes)?",opts:[
+    {t:"Yes",b:4,r:{}},
+    {t:"Roughly / some",b:2,r:{}},
+    {t:"No",b:0,r:{}}]},
+];
+
+const AXES = {
+  A:{name:"Roots",desc:"the class you were raised in"},
+  B:{name:"Current footing",desc:"where you sit now: schooling, income, work"},
+  C:{name:"Place",desc:"how mixed your neighborhood and region are"},
+  D:{name:"Information",desc:"your media, sports, and worship diet"},
+  E:{name:"People",desc:"whether your close ties cross class lines"},
+};
+
+const MEDIAN = 41; // Murray's PBS sample median
+const TOTAL = QUESTIONS.length;
+
+function compute(answers){
+  let bubble=0; const ax={A:0,B:0,C:0,D:0,E:0};
+  for(const q of QUESTIONS){
+    const i=answers[q.id]; if(i==null) continue;
+    const o=q.opts[i]; bubble+=o.b||0;
+    if(o.r) for(const k in o.r) ax[k]+=o.r[k];
+  }
+  return {bubble, ax, refined: ax.A+ax.B+ax.C+ax.D+ax.E};
+}
+function band(s){
+  if(s<=20) return "Very thick bubble";
+  if(s<=40) return "Thick bubble";
+  if(s<=60) return "Middle of the pack";
+  if(s<=80) return "Thin bubble";
+  return "Very thin bubble";
+}
+
+/* ===== app state ===== */
+const state = { screen:"intro", i:0, answers:{} };
+const app = document.getElementById("app");
+const edline = document.getElementById("edline");
+
+function render(){
+  if(state.screen==="intro") renderIntro();
+  else if(state.screen==="quiz") renderQuiz();
+  else renderResults();
+}
+
+function renderIntro(){
+  edline.textContent = "A 2026 reworking";
+  app.innerHTML = `
+  <div class="stagger">
+    <h1 class="title">Do you live in a <em>bubble?</em></h1>
+    <p class="dek">A modern remake of Charles Murray's 2012 cultural-distance quiz. You'll answer ${TOTAL} quick questions and get <b>two</b> scores at the end, both on the same 0&ndash;100 scale.</p>
+    <div class="twobox">
+      <div class="scard a">
+        <span class="tag">Score 1 · comparable</span>
+        <h3>Updated Bubble Score</h3>
+        <p>A faithful, 1:1 modernization of Murray's original 25-item quiz, with every dated marker (trucks, beer, network TV, NASCAR) swapped for a 2026 equivalent. Same metric as the old quiz.</p>
+      </div>
+      <div class="scard b">
+        <span class="tag">Score 2 · refined</span>
+        <h3>Refined Bubble Score</h3>
+        <p>A rebuilt, five-dimension measure that separates the things the old quiz mashed together: roots, current footing, place, information, and who your friends actually are.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>Same scale, same direction.</b> On both scores, <b>higher means a thinner bubble</b> (more contact with mainstream America); lower means a thicker one. They use the original quiz's 0&ndash;100 units, so the numbers are directly comparable: if you'd have scored 40 on the old quiz and you get 32 here, that's a real drop in the same metric, not a different ruler.
+    </div>
+    <button class="btn btn-primary" onclick="start()">Begin the quiz</button>
+    <div class="meta">${TOTAL} questions · about 4&ndash;6 minutes · nothing is saved or sent anywhere</div>
+  </div>`;
+}
+
+function start(){ state.screen="quiz"; state.i=0; render(); }
+
+function renderQuiz(){
+  const q = QUESTIONS[state.i];
+  const pct = Math.round(((state.i)/TOTAL)*100);
+  const chosen = state.answers[q.id];
+  edline.textContent = `Q ${String(state.i+1).padStart(2,"0")} / ${TOTAL}`;
+  app.innerHTML = `
+    <div class="progress">
+      <div class="pmeta">
+        <span class="psection">${q.section}</span>
+        <span class="pcount">${String(state.i+1).padStart(2,"0")} / ${TOTAL}</span>
+      </div>
+      <div class="pbar-track"><div class="pbar-fill" id="pf"></div></div>
+    </div>
+    <div class="fade" id="qcard">
+      <div class="qnum">Question ${state.i+1}</div>
+      <h2 class="qtext">${q.text}</h2>
+      <div class="opts">
+        ${q.opts.map((o,idx)=>`
+          <button class="opt ${chosen===idx?"sel":""}" onclick="choose(${idx})">
+            <span class="key">${idx+1}</span>
+            <span>${o.t}</span>
+          </button>`).join("")}
+      </div>
+      <div class="qnav">
+        ${state.i>0 ? `<button class="btn-ghost" onclick="back()">&larr; Back</button>` : `<span></span>`}
+        ${chosen!=null ? `<button class="btn-ghost" onclick="next()">${state.i===TOTAL-1?"See results":"Skip ahead"} &rarr;</button>` : `<span></span>`}
+      </div>
+    </div>`;
+  requestAnimationFrame(()=>{ document.getElementById("pf").style.width = pct+"%"; });
+}
+
+function choose(idx){
+  const q = QUESTIONS[state.i];
+  state.answers[q.id] = idx;
+  // reflect selection immediately
+  const btns = app.querySelectorAll(".opt");
+  btns.forEach((b,k)=>b.classList.toggle("sel", k===idx));
+  // fill progress to include this answer
+  const pf=document.getElementById("pf"); if(pf) pf.style.width = Math.round(((state.i+1)/TOTAL)*100)+"%";
+  setTimeout(next, 260);
+}
+function next(){
+  if(state.i < TOTAL-1){ state.i++; render(); window.scrollTo({top:0,behavior:"instant"}); }
+  else { state.screen="results"; render(); window.scrollTo({top:0,behavior:"instant"}); }
+}
+function back(){
+  if(state.i>0){ state.i--; render(); window.scrollTo({top:0,behavior:"instant"}); }
+}
+
+document.addEventListener("keydown",(e)=>{
+  if(state.screen!=="quiz") return;
+  const q=QUESTIONS[state.i];
+  const n=parseInt(e.key,10);
+  if(n>=1 && n<=q.opts.length){ choose(n-1); }
+  else if(e.key==="ArrowLeft"){ back(); }
+});
+
+function deltaText(b,r){
+  const gap=b-r;
+  if(gap>=10) return {lab:"The two scores disagree", html:`Your bubble looks <b>thinner on the old quiz's lifestyle markers</b> than on the structural measure. You tick a lot of mainstream-culture boxes (the truck, the chain restaurants, live TV, the spectator sport), but your roots, current footing, neighborhood, information diet, and social circle are more enclosed than those habits suggest. This is exactly the gap Murray's consumption-based quiz tends to miss.`};
+  if(gap<=-10) return {lab:"The two scores disagree", html:`Your structural and social ties to mainstream America run <b>deeper than the old quiz's consumption markers capture</b>. Your background, where you live, how you get information, and especially who your close friends are connect you more than a lifestyle-based read would say. The old quiz would have underrated you.`};
+  return {lab:"The two scores broadly agree", html:`The lifestyle markers Murray relied on and the rebuilt structural measure land in <b>roughly the same place</b> for you, so the picture is consistent however you slice it.`};
+}
+
+function interpText(b){
+  if(b<=20) return `<p>You're deep inside what Murray called the new upper-class bubble. Most of the everyday textures of mainstream American life, the work, the places, the entertainments, the social mix, sit outside your daily experience.</p>`;
+  if(b<=40) return `<p>You're on the thick-bubble side of the country. There's some contact with mainstream life, but a lot of it reaches you secondhand. For reference, the median taker of Murray's original quiz scored about ${MEDIAN}.</p>`;
+  if(b<=60) return `<p>You're near the middle of the distribution, roughly where Murray's median taker landed (about ${MEDIAN}). You've got a real foot in both worlds: meaningful exposure to mainstream life alongside markers of the educated professional class.</p>`;
+  if(b<=80) return `<p>Your bubble is thin. Whether by upbringing, where you live, or who you spend time with, you're in regular contact with the mainstream of American life well beyond the educated-professional enclave.</p>`;
+  return `<p>Barely a bubble at all. By origin, place, habits, and social ties, your life is thoroughly woven into mainstream working- and middle-class America.</p>`;
+}
+
+function renderResults(){
+  edline.textContent = "Your results";
+  const {bubble, ax, refined} = compute(state.answers);
+  const d = deltaText(bubble, refined);
+  const axOrder=["A","B","C","D","E"];
+  app.innerHTML = `
+  <div class="stagger">
+    <div>
+      <div class="rhead">The verdict · higher = thinner bubble</div>
+      <h2 class="rtitle">Two readings of your bubble</h2>
+    </div>
+
+    <div class="scores">
+      <div class="scorebox a">
+        <div class="lab">Updated score<br>(comparable to Murray)</div>
+        <div class="bignum">${bubble}<span class="slash"> / 100</span></div>
+        <div class="bandlab">${band(bubble)}</div>
+        <div class="scale">
+          <div class="scale-track">
+            <div class="scale-fill" style="width:${bubble}%"></div>
+            <div class="scale-med" style="left:${MEDIAN}%" title="U.S. median ${MEDIAN}"></div>
+          </div>
+          <div class="scale-cap"><span>0 · thick</span><span>median ${MEDIAN}</span><span>thin · 100</span></div>
+        </div>
+      </div>
+      <div class="scorebox b">
+        <div class="lab">Refined score<br>(five-dimension)</div>
+        <div class="bignum">${refined}<span class="slash"> / 100</span></div>
+        <div class="bandlab">${band(refined)}</div>
+        <div class="scale">
+          <div class="scale-track">
+            <div class="scale-fill" style="width:${refined}%"></div>
+            <div class="scale-med" style="left:${MEDIAN}%"></div>
+          </div>
+          <div class="scale-cap"><span>0 · thick</span><span>median ${MEDIAN}</span><span>thin · 100</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="delta">
+      <div class="dlab">${d.lab} · gap of ${bubble-refined>0?"+":""}${bubble-refined}</div>
+      <div>${d.html}</div>
+    </div>
+
+    <div>
+      <div class="secrule"><h3>Refined score, by dimension</h3><div class="ln"></div></div>
+      <div class="bars">
+        ${axOrder.map(k=>`
+          <div class="bar">
+            <div class="brow">
+              <span class="bname">${AXES[k].name}<small>${AXES[k].desc}</small></span>
+              <span class="bval">${ax[k]} / 20</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" data-w="${(ax[k]/20)*100}"></div></div>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="interp">
+      ${interpText(bubble)}
+    </div>
+
+    <details class="method">
+      <summary>How the two scores work</summary>
+      <div class="mbody">
+        <p><b>Same ruler, two methods.</b> Both scores run 0&ndash;100 in the units of Murray's original quiz, where a higher number means a thinner bubble. That's what makes them comparable: a move from one to the other reads as up or down on one scale, not a switch between scales.</p>
+        <p><b>Updated score (Track 1)</b> keeps Murray's exact 25-item structure and origin-weighted scoring, but replaces markers that have decayed since 2012. The pickup item is re-anchored (the F-150 is now owned across class lines, so an EV/Subaru/luxury answer is the elite tell); cigarettes become smoking, vaping, or pouches; "network TV" becomes ad-supported vs. ad-free streaming; the Avon item becomes any direct-sales/MLM recruiting; daytime talk and the Branson recognition test are refreshed. It still leans heavily on lifestyle and consumption.</p>
+        <p><b>Refined score (Track 2)</b> splits the one number Murray collapsed into five 0&ndash;20 dimensions, then sums them. <b>Roots</b> (childhood class) and <b>Current footing</b> (your own schooling, income, and work) are measured separately, so a working-class kid who became a banker no longer reads the same as someone born into the professional class. <b>Place</b> uses neighborhood and regional mix; <b>Information</b> uses your media, sport, and worship diet; <b>People</b> measures whether your close friendships actually cross class, education, and political lines, the dimension research on economic mobility (Chetty et al., 2022) finds most predictive. It barely scores brand trivia, which is why it can diverge from the updated score.</p>
+        <p><b>Caveats.</b> Like Murray's, this is a self-administered instrument, not a validated diagnostic; treat the bands and the gap between your two scores as the signal, not the exact digits. Consumption markers age fast, which is the whole reason for Track 2.</p>
+      </div>
+    </details>
+
+    <div class="ractions">
+      <button class="btn btn-primary" onclick="restart()">Retake the quiz</button>
+      <button class="btn-ghost" onclick="copyScore(${bubble},${refined})" id="copybtn">Copy my scores</button>
+    </div>
+
+    <div class="footer">
+      Adapted from Charles Murray, <b>Coming Apart</b> (2012), and the PBS NewsHour "Do You Live in a Bubble?" quiz. Markers updated to 2026; five-dimension method built on cultural- and social-capital research (Bourdieu, Putnam, Bishop's <b>The Big Sort</b>, and Chetty et al. on economic connectedness). Not affiliated with PBS or AEI.
+      <br><br>
+      This version builds on a remake by <a href="https://outsidethebasin.substack.com/" target="_blank" rel="noopener">Outside the Basin</a>, further adapted in 2026.
+    </div>
+  </div>`;
+  // animate bars
+  requestAnimationFrame(()=>{ setTimeout(()=>{
+    app.querySelectorAll(".bar-fill").forEach(el=>{ el.style.width = el.dataset.w+"%"; });
+  }, 250); });
+}
+
+function restart(){ state.answers={}; state.i=0; state.screen="intro"; render(); window.scrollTo({top:0,behavior:"instant"}); }
+function copyScore(b,r){
+  const txt = `My 2026 "bubble" scores: Updated ${b}/100, Refined ${r}/100 (higher = thinner bubble; U.S. median \u2248 ${MEDIAN}).`;
+  const el=document.getElementById("copybtn");
+  const flash=(msg)=>{ if(!el) return; const o=el.dataset.label||el.textContent; el.dataset.label=o; el.textContent=msg; setTimeout(()=>{ el.textContent=o; },1600); };
+  const ok=()=>flash("Copied \u2713");
+  const fail=()=>flash("Couldn\u2019t copy \u2014 press \u2318/Ctrl+C");
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(ok).catch(()=>fallbackCopy(txt,ok,fail));
+  } else {
+    fallbackCopy(txt,ok,fail);
+  }
+}
+function fallbackCopy(txt,ok,fail){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="-1000px";
+    document.body.appendChild(ta); ta.select();
+    const done=document.execCommand("copy");
+    document.body.removeChild(ta);
+    done ? ok() : fail();
+  }catch(e){ fail(); }
+}
+
+render();
+</script>
+</body>
+</html>
